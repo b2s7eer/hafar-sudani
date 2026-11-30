@@ -1037,6 +1037,8 @@ body[data-theme="light"] .quiz-button.secondary { background: transparent; color
 .poem-vocabulary li { padding: 9px 0; border-bottom: 1px solid var(--line); line-height: 1.8; }
 .poem-vocabulary li:last-child { border-bottom: 0; }
 .poem-vocabulary strong { color: var(--text); }
+.poem-verses { display: grid; gap: 8px; font-family: "Amiri", "Times New Roman", serif; font-size: clamp(1.15rem, 2.4vw, 1.45rem); line-height: 2.1; text-align: right; }
+.poem-verses p { margin: 0; padding: 8px 12px; border-right: 3px solid var(--gold); background: rgba(255,255,255,.035); }
 .surah-reading-note { margin: -8px 0 18px; color: var(--muted); text-align: center; }
 .surah-basmalah { margin: 0 0 16px; color: var(--gold); font-family: "Amiri", "Times New Roman", serif; font-size: 1.5rem; text-align: center; }
 .surah-verses { margin: 0; color: var(--text); font-family: "Amiri", "Times New Roman", serif; font-size: clamp(1.2rem, 2.5vw, 1.55rem); line-height: 2.25; text-align: justify; text-align-last: right; }
@@ -1052,31 +1054,35 @@ body[data-theme="light"] .quiz-button.secondary { background: transparent; color
 .lesson-view > h3 { margin: 0 0 18px; font-size: 1.3rem; line-height: 1.6; }
 .lesson-explanation h4 { margin: 0 0 8px; font-size: 1rem; }
 .lesson-explanation p { margin: 0; color: var(--muted); line-height: 2; white-space: pre-line; }
+.lesson-quran { margin-top: 20px; }
+.lesson-quran-reference { margin-bottom: 10px !important; color: var(--gold) !important; }
+.lesson-quran-verses { margin: 0 0 18px; color: var(--text); font-family: "Amiri", "Times New Roman", serif; font-size: 1.2rem; line-height: 2.25; text-align: justify; text-align-last: right; }
+.lesson-quran-vocabulary strong { color: var(--gold); }
 .lesson-expanded { padding-top: 16px; margin-top: 16px; border-top: 1px solid var(--line); }
 .lesson-illustration {
   max-width: 720px;
   margin: 22px auto 0;
   padding: 14px;
-  border: 1px solid var(--line);
+  border: 1px solid #111;
   border-radius: 12px;
-  background: rgba(255,255,255,.025);
+  background: #fff;
 }
 .lesson-illustration-diagram { overflow-x: auto; }
-.lesson-diagram-svg { display: block; width: 100%; min-width: 460px; height: auto; }
-.lesson-illustration figcaption { margin-top: 10px; color: var(--muted); font-size: .9rem; line-height: 1.8; text-align: center; }
-.diagram-box { fill: var(--card); stroke: var(--gold); stroke-width: 2; }
-.diagram-box-soft { fill: rgba(246,183,60,.12); }
-.diagram-label { fill: var(--text); font: 700 17px "Tajawal", Arial, sans-serif; text-anchor: middle; direction: rtl; }
-.diagram-small { fill: var(--muted); font: 500 14px "Tajawal", Arial, sans-serif; text-anchor: middle; direction: rtl; }
-.diagram-line, .diagram-axis { fill: none; stroke: var(--muted); stroke-width: 2; }
-.diagram-arrow { fill: none; stroke: var(--gold); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
-.diagram-dot { fill: var(--gold); stroke: var(--card); stroke-width: 2; }
-.diagram-dot-highlight, .diagram-plate { fill: rgba(246,183,60,.2); stroke: var(--gold); stroke-width: 3; }
-.diagram-ring { fill: rgba(246,183,60,.1); stroke: var(--gold); stroke-width: 2; }
-.diagram-curve, .diagram-tangent, .diagram-tree, .diagram-root { fill: none; stroke: var(--gold); stroke-width: 3; stroke-linecap: round; }
-.diagram-area { fill: rgba(246,183,60,.2); stroke: none; }
-.diagram-area-soft { fill: rgba(246,183,60,.12); stroke: none; }
-.diagram-leaf { fill: rgba(80,190,120,.35); stroke: var(--gold); stroke-width: 2; }
+.lesson-diagram-svg { display: block; width: 100%; min-width: 460px; height: auto; background: #fff; }
+.lesson-illustration figcaption { margin-top: 10px; color: #111; font-size: .9rem; line-height: 1.8; text-align: center; }
+.diagram-box { fill: #fff; stroke: #111; stroke-width: 2; }
+.diagram-box-soft { fill: #fff; }
+.diagram-label { fill: #111; font: 700 17px "Tajawal", Arial, sans-serif; text-anchor: middle; direction: rtl; }
+.diagram-small { fill: #111; font: 500 14px "Tajawal", Arial, sans-serif; text-anchor: middle; direction: rtl; }
+.diagram-line, .diagram-axis { fill: none; stroke: #111; stroke-width: 2; }
+.diagram-arrow { fill: none; stroke: #111; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.diagram-dot { fill: #111; stroke: #fff; stroke-width: 2; }
+.diagram-dot-highlight, .diagram-plate { fill: #fff; stroke: #111; stroke-width: 3; }
+.diagram-ring { fill: #fff; stroke: #111; stroke-width: 2; }
+.diagram-curve, .diagram-tangent, .diagram-tree, .diagram-root { fill: none; stroke: #111; stroke-width: 3; stroke-linecap: round; }
+.diagram-area { fill: #fff; stroke: #111; }
+.diagram-area-soft { fill: #fff; stroke: #111; }
+.diagram-leaf { fill: #fff; stroke: #111; stroke-width: 2; }
 .lesson-controls {
   display: flex;
   flex-wrap: wrap;
@@ -1486,7 +1492,10 @@ body[data-theme="light"] .theme-toggle { color: #4f46e5; border-color: rgba(79,7
 @media (max-width: 600px) {
   .announcement { height: 34px; font-size: 11px; }
   .navbar.topbar { padding: 10px 16px; }
-  .navbar.topbar .brand span:last-child { display: none; }
+  .navbar.topbar .brand span:last-child .navbar.topbar .brand span:last-child {
+  display: inline-block;
+  font-size: 14px;
+}
   .navbar.topbar .brand-mark { width: 38px; height: 38px; }
   .navbar.topbar nav { display: flex; }
   .navbar.topbar nav a { display: none; }
